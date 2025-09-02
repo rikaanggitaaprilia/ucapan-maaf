@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Ucapan Maaf — Rika Anggita A</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#fdeef2;--envelope:#fff;--accent:#ff6b8a;--shadow:rgba(0,0,0,0.12)}
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;display:flex;align-items:center;justify-content:center;
+      background:linear-gradient(180deg,#fff 0%,var(--bg) 100%);
+      font-family:Poppins,system-ui,Segoe UI,Roboto,'Helvetica Neue',Arial;
+      color:#333;padding:24px
+    }
+    .scene{width:360px;max-width:95%;text-align:center}
+    .card{position:relative;display:inline-block}
+    .envelope{
+      width:320px;height:200px;background:var(--envelope);border-radius:8px;
+      position:relative;box-shadow:0 10px 30px var(--shadow);cursor:pointer;overflow:visible;
+      transform-origin:50% 0%;transition:transform .45s cubic-bezier(.2,.9,.3,1);
+    }
+    .envelope::before{
+      content:"";position:absolute;left:0;right:0;top:0;height:60%;background:linear-gradient(180deg,#fff,#f7f7f7);
+      transform-origin:50% 0;clip-path:polygon(0 0,100% 0,50% 100%);
+      transition:transform .45s cubic-bezier(.2,.9,.3,1);z-index:4;border-radius:8px 8px 0 0
+    }
+    .sticker{
+      position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);
+      width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#ff2f6f);
+      display:flex;align-items:center;justify-content:center;color:white;font-weight:600;z-index:6;
+      box-shadow:0 6px 18px rgba(255,107,138,0.28);user-select:none;transition:opacity .3s ease
+    }
+    .letter{
+      position:absolute;left:50%;transform:translateX(-50%);top:12%;width:86%;height:160px;
+      background:linear-gradient(180deg,#fff,#fff);border-radius:6px;padding:22px 20px;box-shadow:0 8px 20px rgba(0,0,0,0.08);
+      transform-origin:50% 0;z-index:2;opacity:0;transition:transform .55s cubic-bezier(.2,.9,.3,1),opacity .3s
+    }
+    .letter p{margin:0;font-size:18px;line-height:1.4}
+    .letter .signature{display:block;margin-top:20px;text-align:right;font-weight:600;font-size:14px;color:#555}
+    .open .envelope{transform:translateY(18px) rotateX(12deg)}
+    .open .envelope::before{transform:translateY(-18px) rotateX(-180deg)}
+    .open .letter{opacity:1;transform:translate(-50%,-18px)}
+    .open .sticker{opacity:0} /* sticker menghilang */
+    .sticker:active{transform:translate(-50%,-50%) scale(.98)}
+    .hint{font-size:13px;color:#666;margin-top:14px}
+    #downloadBtn{margin-top:16px;padding:10px 18px;background:var(--accent);color:#fff;border:none;border-radius:8px;font-weight:600;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.15)}
+    @media (max-width:420px){.sticker{width:52px;height:52px}.letter p{font-size:16px}}
+  </style>
+</head>
+<body>
+  <div class="scene">
+    <div class="card" id="card">
+      <div class="envelope" id="envelope" aria-label="Amplop ucapan maaf" role="button" tabindex="0">
+        <div class="sticker" id="sticker">❤</div>
+        <div class="letter" id="letter" aria-hidden="true">
+          <p style="font-size:20px;letter-spacing:0.2px">Minta Maaf Mbak Cann, jangan sedihh yaa, love u</p>
+          <span class="signature">Rika Anggita A</span>
+        </div>
+      </div>
+      <div class="hint">Klik amplop atau tekan spasi / Enter untuk membuka</div>
+      <button id="downloadBtn">Unduh Surat</button>
+    </div>
+    <audio id="openSound" src="https://cdn.pixabay.com/download/audio/2023/03/01/audio_bda86d01f3.mp3?filename=paper-flip-148746.mp3"></audio>
+  </div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script>
+    const card = document.getElementById('card');
+    const envelope = document.getElementById('envelope');
+    const letter = document.getElementById('letter');
+    const sticker = document.getElementById('sticker');
+    const sound = document.getElementById('openSound');
+    let opened = false;
+
+    function toggleOpen(){
+      opened = !opened;
+      if(opened){
+        card.classList.add('open');
+        letter.setAttribute('aria-hidden','false');
+        sound.currentTime=0;sound.play();
+      } else {
+        card.classList.remove('open');
+        letter.setAttribute('aria-hidden','true');
+      }
+    }
+    envelope.addEventListener('click', ()=>toggleOpen());
+    envelope.addEventListener('keydown', e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggleOpen();}});
+    sticker.addEventListener('click', ev=>{ev.stopPropagation();toggleOpen();});
+
+    // unduh sebagai gambar
+    document.getElementById('downloadBtn').addEventListener('click',()=>{
+      html2canvas(letter).then(canvas=>{
+        const link=document.createElement('a');
+        link.download='surat_maaf.png';
+        link.href=canvas.toDataURL();
+        link.click();
+      });
+    });
+  </script>
+</body>
+</html>
